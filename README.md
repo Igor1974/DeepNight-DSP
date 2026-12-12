@@ -1,9 +1,9 @@
-# 🎵 DEEPNIGHT DSP v1.0.5 - Multiplatform Studio Audio Processor
+# 🎵 DEEPNIGHT DSP v1.0.6 - Multiplatform Studio Audio Processor
 
 [![Android TV](https://img.shields.io/badge/Platform-Android%20TV-00E5FF?style=for-the-badge&logo=android)](https://github.com/Igor1974/DeepNight-DSP)
 [![Linux Desktop](https://img.shields.io/badge/Platform-Linux%20Desktop-FCC624?style=for-the-badge&logo=linux)](https://github.com/Igor1974/DeepNight-DSP)
 [![Windows Desktop](https://img.shields.io/badge/Platform-Windows%20Desktop-0078D4?style=for-the-badge&logo=windows)](https://github.com/Igor1974/DeepNight-DSP)
-[![Version](https://img.shields.io/badge/Version-1.0.5-10B981?style=for-the-badge)](https://github.com/Igor1974/DeepNight-DSP/releases)
+[![Version](https://img.shields.io/badge/Version-1.0.6-10B981?style=for-the-badge)](https://github.com/Igor1974/DeepNight-DSP/releases)
 [![License](https://img.shields.io/badge/License-PRO%20Ultimate-FFD600?style=for-the-badge)](https://github.com/Igor1974/DeepNight-DSP)
 [![Language](https://img.shields.io/badge/Engine-Pure%20C%2B%2B20-A855F7?style=for-the-badge)](https://github.com/Igor1974/DeepNight-DSP)
 
@@ -17,11 +17,13 @@
 
 ---
 
-## 🆕 Что нового в v1.0.5 (Android)
+## 🆕 Что нового в v1.0.6 (Android)
 
-- **📱 Мгновенная активация PRO с телефона по Wi-Fi (QR-код)**: в окне активации на Android TV, планшетах и автомагнитолах появился QR-код встроенного локального веб-сервера - отсканируйте камерой смартфона, скопируйте ID устройства в одно касание и вставьте ключ без ввода с пульта.
-- **🔒 Безопасность локального сервера**: сервер запускается только пока открыто окно активации и автоматически останавливается сразу после закрытия диалога или успешной активации.
-- **⌨️ Исправлена клавиатура на Android TV**: устранено самопроизвольное всплытие и мигание экранной клавиатуры поверх QR-кода при открытии окна активации.
+- **🔊 Исправлено усиление звука и фоновый DSP на TCL / Android TV**: исправлен запуск фонового сервиса `DSPService` на глобальном миксе (`session=0`) с повышенным приоритетом (`priority=100`), убрано взаимное перезаписывание `Loudness / Balance / Bass / Virtualizer / Auto-EQ`, добавлено автовосстановление эффектов после перезапуска `audioserver`.
+- **🎚️ Чистый однокаскадный 32-bit float тракт + Stereo-Linked Limiter**: усиление до **+12 дБ** работает без двойной компрессии с синхронным стерео-лимитером (`-1.0 дБ`) для защиты от клиппинга; на устройствах без `DynamicsProcessing` автоматически включается fallback на `LoudnessEnhancer` (+15 дБ) и `Equalizer`.
+- **⚡ Плавность интерфейса без лагов**: все IPC-вызовы `AudioEffect` вынесены на выделенный фоновый поток с пакетным применением только изменённых каскадов (`applySettingsBatch`); дисковый I/O проверки триала/лицензии и синтез оффлайн-теста вынесены с Main Thread.
+- **🎮 Исправлена D-Pad навигация и фокус на Android TV**: диалоги переведены на полноценные окна `Dialog`, убраны ловушки фокуса на бейджах и подложках, фокус автоматически восстанавливается после системного диалога разрешений и закрытия окон.
+- **🛡️ Надёжность и Android 14+**: добавлен тип FGS `specialUse` с обоснованием, устранены утечки `Visualizer` и файловых дескрипторов, усилены проверки границ и потокобезопасность в C++ NDK.
 
 ---
 
@@ -37,7 +39,7 @@
 
 | Платформа | Технология обработки | Интерфейс / Режим | Релизный пакет |
 | :--- | :--- | :--- | :--- |
-| **Android TV / Смарт-ТВ / Планшеты / Авто** | Native C++ NDK Engine | Compose TV UI & Background Service | `DeepNight_DSP_v1.0.5.apk` |
+| **Android TV / Смарт-ТВ / Планшеты / Авто** | Native C++ NDK Engine | Compose TV UI & Background Service | `DeepNight_DSP_v1.0.6.apk` |
 | **Linux Desktop** | PipeWire / PulseAudio Monitor | GTK3 Cosmic GUI & System Daemon (`deepnight-dspd`) | `DeepNight_DSP_v1.0.4-Linux-x86_64.tar.gz` |
 | **Windows Desktop** | WASAPI Loopback Engine | Win32 Native App & CLI Utility | `DeepNight_DSP_v1.0.4-Windows-x64.zip` |
 
@@ -74,7 +76,7 @@ PRO-лицензия разблокирует профессиональные �
 ## 📥 Скачать
 
 Готовые релизные пакеты для всех систем доступны в разделе **[Releases](https://github.com/Igor1974/DeepNight-DSP/releases)**:
-- 📺 **[Android TV / Tablet / Auto APK (v1.0.5)](https://github.com/Igor1974/DeepNight-DSP/releases/tag/v1.0.5)** (`DeepNight_DSP_v1.0.5.apk`)
+- 📺 **[Android TV / Tablet / Auto APK (v1.0.6)](https://github.com/Igor1974/DeepNight-DSP/releases/tag/v1.0.6)** (`DeepNight_DSP_v1.0.6.apk`)
 - 🪟 **[Windows x64 Release ZIP (v1.0.4)](https://github.com/Igor1974/DeepNight-DSP/releases/tag/v1.0.4)** (`DeepNight_DSP_v1.0.4-Windows-x64.zip`)
 - 🐧 **[Linux x86_64 Bundle (v1.0.4)](https://github.com/Igor1974/DeepNight-DSP/releases/tag/v1.0.4)** (`DeepNight_DSP_v1.0.4-Linux-x86_64.tar.gz`)
 
